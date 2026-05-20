@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Durgesh Got Promoted!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+
+        /* Floating emojis */
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #f7971e, #ffd200, #f7971e);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #a8d8ea;
+            margin-top: 0.5rem;
+        }
+
+        .trophy {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .message-card:nth-child(2) { animation-delay: 0.2s; }
+        .message-card:nth-child(3) { animation-delay: 0.4s; }
+        .message-card:nth-child(4) { animation-delay: 0.6s; }
+
+        .message-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .detail-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item .icon {
+            font-size: 1.8rem;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .detail-item .text {
+            font-size: 1.05rem;
+        }
+
+        .detail-item .label {
+            color: #a8d8ea;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .venue-link {
+            color: #ffd200;
+            text-decoration: none;
+            border-bottom: 1px dashed #ffd200;
+            transition: color 0.2s;
+        }
+
+        .venue-link:hover {
+            color: #fff;
+        }
+
+        .highlights {
+            background: linear-gradient(135deg, rgba(247, 151, 30, 0.15), rgba(255, 210, 0, 0.1));
+            border: 1px solid rgba(255, 210, 0, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .highlights h3 {
+            color: #ffd200;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .highlights ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlights ul li {
+            padding: 0.5rem 0;
+            font-size: 1.05rem;
+            color: #e0e0e0;
+        }
+
+        .highlights ul li::before {
+            content: "⚡ ";
+        }
+
+        .rsvp-section {
+            text-align: center;
+            margin: 2.5rem 0;
+            animation: slideUp 0.8s ease-out 0.8s both;
+        }
+
+        .rsvp-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a1a2e;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(255, 210, 0, 0.3);
+        }
+
+        .rsvp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(255, 210, 0, 0.5);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #a8d8ea;
+            font-size: 0.95rem;
+        }
+
+        .party-popper {
+            display: inline-block;
+            animation: pop 0.5s ease-in-out infinite alternate;
+        }
+
+        /* Level Up Badge */
+        .level-badge {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .badge-shield {
+            position: relative;
+            width: 160px;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(180deg, #232f3e 0%, #131921 100%);
+            border: 3px solid #f7971e;
+            border-radius: 12px 12px 50% 50%;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(247, 151, 30, 0.4), inset 0 0 15px rgba(255, 210, 0, 0.1);
+            animation: badgeGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes badgeGlow {
+            from { box-shadow: 0 0 25px rgba(247, 151, 30, 0.4), inset 0 0 15px rgba(255, 210, 0, 0.1); }
+            to { box-shadow: 0 0 40px rgba(247, 151, 30, 0.7), inset 0 0 20px rgba(255, 210, 0, 0.2); }
+        }
+
+        .badge-top {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: #a8d8ea;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .badge-rank {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(180deg, #ffd200, #f7971e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .badge-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-top: 0.3rem;
+        }
+
+        .badge-ribbon {
+            margin-top: 0.6rem;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: #ffd200;
+            border-top: 1px solid rgba(255, 210, 0, 0.3);
+            padding-top: 0.5rem;
+        }
+
+        .party-popper {
+            display: inline-block;
+            animation: pop 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes pop {
+            from { transform: scale(1) rotate(-5deg); }
+            to { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .photo-section {
+            text-align: center;
+        }
+
+        .photo-frame {
+            display: inline-block;
+            padding: 8px;
+            background: linear-gradient(135deg, #f7971e, #ffd200, #ff6b6b, #6c5ce7);
+            border-radius: 16px;
+            margin-top: 0.5rem;
+        }
+
+        .photo-frame img {
+            display: block;
+            max-width: 100%;
+            max-height: 450px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .container { padding: 1rem; }
+            .detail-item { flex-direction: column; text-align: center; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background emojis -->
+    <div class="floating-emoji" style="top: 10%; left: 5%; animation-delay: 0s;">🎊</div>
+    <div class="floating-emoji" style="top: 20%; right: 8%; animation-delay: 1s;">🥂</div>
+    <div class="floating-emoji" style="top: 50%; left: 3%; animation-delay: 2s;">🎈</div>
+    <div class="floating-emoji" style="top: 70%; right: 5%; animation-delay: 3s;">🍾</div>
+    <div class="floating-emoji" style="top: 85%; left: 10%; animation-delay: 4s;">⭐</div>
+    <div class="floating-emoji" style="top: 40%; right: 12%; animation-delay: 1.5s;">🎉</div>
+
+    <div class="container">
+        <div class="hero">
+            <span class="trophy">🏆</span>
+            <h1>Durgesh Got Promoted!</h1>
+            <p class="subtitle">Time to celebrate the man, the myth, the legend 🚀</p>
+            <div class="level-badge">
+                <div class="badge-shield">
+                    <div class="badge-top">LEVEL UP</div>
+                    <div class="badge-rank">L5</div>
+                    <div class="badge-title">BIE II</div>
+                    <div class="badge-ribbon">★ AMAZON ★</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card photo-section">
+            <h3 style="color: #a8d8ea; margin-bottom: 1rem;">📸 The Man of the Hour</h3>
+            <div class="photo-frame">
+                <img src="durgesh.jpg" alt="Durgesh - The Promoted Legend">
+            </div>
+        </div>
+
+        <div class="message-card">
+            <p>Hey everyone! 👋</p>
+            <p style="margin-top: 1rem;">
+                Our man <strong style="color: #ffd200;">Durgesh</strong> just leveled up, and we're NOT letting that slide 
+                without a proper celebration! Come join us as we raise a toast to his well-deserved promotion! 🥂
+            </p>
+        </div>
+
+        <div class="message-card">
+            <h3 style="color: #a8d8ea; margin-bottom: 1rem;">📋 The Deets</h3>
+            <div class="details">
+                <div class="detail-item">
+                    <span class="icon">📅</span>
+                    <div>
+                        <div class="label">Date</div>
+                        <div class="text">Thursday, 21st May 2026</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="icon">⏰</span>
+                    <div>
+                        <div class="label">Time</div>
+                        <div class="text">8:30 PM onwards</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="icon">📍</span>
+                    <div>
+                        <div class="label">Venue</div>
+                        <div class="text">
+                            Resign Skybar, Hitech City, Hyderabad<br>
+                            <a href="https://zoma.to/r/21877989" target="_blank" class="venue-link">Check it out on Zomato →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-card">
+            <h3 style="color: #a8d8ea; margin-bottom: 1rem;">🎮 What's the Plan?</h3>
+            <p>
+                We might kick things off with some <strong>games</strong> before dinner — stay tuned, 
+                will confirm tomorrow! Either way, the night is going to be a blast. 🎮🍕🥂
+            </p>
+        </div>
+
+        <div class="highlights">
+            <h3><span class="party-popper">🎊</span> A Few Things to Keep in Mind</h3>
+            <ul>
+                <li>Show up on time — we have a booking for <strong>12 people</strong> at 8:30 PM sharp!</li>
+                <li>Come hungry, come happy, and bring your best energy 🙌</li>
+                <li>Durgesh has been putting in the work, and this one's been coming for a while</li>
+                <li>Let's make sure he knows we're all proud of him!</li>
+            </ul>
+        </div>
+
+        <div class="rsvp-section">
+            <p style="margin-bottom: 1rem; font-size: 1.1rem; color: #a8d8ea;">
+                RSVP ASAP so we can plan the evening right!
+            </p>
+            <a href="#" class="rsvp-btn" onclick="rsvp()">🙋 I'm In!</a>
+            <p id="rsvp-msg" style="margin-top: 1rem; display: none; color: #ffd200; font-size: 1.2rem;"></p>
+        </div>
+
+        <div class="footer">
+            <p>Looking forward to a great night of food, drinks, and good company! 🍻</p>
+            <p style="margin-top: 0.5rem; font-size: 2rem;">
+                <span class="party-popper">🎉</span> 
+                <span class="party-popper" style="animation-delay: 0.2s;">🥳</span> 
+                <span class="party-popper" style="animation-delay: 0.4s;">🎊</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Confetti generator
+        function createConfetti() {
+            const colors = ['#f7971e', '#ffd200', '#ff6b6b', '#a8d8ea', '#6c5ce7', '#00cec9', '#fd79a8'];
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.width = Math.random() * 10 + 5 + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confetti.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 6000);
+        }
+
+        // Burst of confetti on load
+        for (let i = 0; i < 50; i++) {
+            setTimeout(createConfetti, i * 100);
+        }
+
+        // Continuous gentle confetti
+        setInterval(createConfetti, 500);
+
+        // RSVP button
+        function rsvp() {
+            const messages = [
+                "🎉 Awesome! See you there!",
+                "🥳 Let's gooo! It's gonna be epic!",
+                "🍻 The party just got better!",
+                "🔥 Durgesh will be stoked!",
+                "🙌 Count yourself IN!"
+            ];
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+            const el = document.getElementById('rsvp-msg');
+            el.textContent = msg;
+            el.style.display = 'block';
+
+            // Extra confetti burst on RSVP
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createConfetti, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
